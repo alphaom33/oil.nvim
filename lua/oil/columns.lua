@@ -274,11 +274,11 @@ M.register("name", {
 M.register("extension", {
     render = function(entry, conf)
       error("Do not use the extension column. It is for sorting only")
-    end
+    end,
 
-    parse = function(line, ocnf)
+    parse = function(line, conf)
       error("Do not use the extension column. It is for sorting only")
-    end
+    end,
 
     create_sort_value_factory = function(num_entries)
       local memo = {}
@@ -287,7 +287,7 @@ M.register("extension", {
           if entry[FIELD_TYPE] == "file" and entry[FIELD_NAME] then
             local extension = vim.fn.fnamemodify(entry[FIELD_NAME], ":e"):lower()
             if extension ~= "" then
-              memo[entry] = (priority_extensions[extension] or "") .. ex
+              memo[entry] = (config.extension_sort_order[extension] or "") .. extension
             else
               memo[entry] = "z"
             end
