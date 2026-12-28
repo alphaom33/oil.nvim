@@ -201,6 +201,8 @@ local default_config = {
   keymaps_help = {
     border = nil,
   },
+
+  extension_sort_order = { },
 }
 
 -- The adapter API hasn't really stabilized yet. We're not ready to advertise or encourage people to
