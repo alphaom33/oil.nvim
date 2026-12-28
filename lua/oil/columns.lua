@@ -287,7 +287,7 @@ M.register("extension", {
           if entry[FIELD_TYPE] == "file" and entry[FIELD_NAME] then
             local extension = vim.fn.fnamemodify(entry[FIELD_NAME], ":e"):lower()
             if extension ~= "" then
-              memo[entry] = (priority_extensions[extension] or "") .. ex
+              memo[entry] = (config.extension_sort_order[extension] or "") .. ex
             else
               memo[entry] = "z"
             end
